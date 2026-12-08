@@ -14,8 +14,10 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
-  process.env.CLIENT_URL || "https://restaurant-web-app-five.vercel.app",
-  process.env.ADMIN_URL || "https://restaurant-web-app-d6ex.vercel.app",
+  process.env.CLIENT_URL,
+  "https://restaurant-web-app-five.vercel.app",
+  process.env.ADMIN_URL,
+  "https://restaurant-web-app-d6ex.vercel.app",
 ];
 
 app.use(
@@ -25,7 +27,7 @@ app.use(
         return callback(null, true);
       }
 
-      return callback(new Error("Origin not allowed by CORS"));
+      return callback(new Error("Origin not allowed by CORS",origin));
     },
   })
 );
