@@ -14,8 +14,8 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
-  process.env.CLIENT_URL || "http://localhost:5173",
-  process.env.ADMIN_URL || "http://localhost:5174",
+  process.env.CLIENT_URL || "https://restaurant-web-app-five.vercel.app",
+  process.env.ADMIN_URL || "https://restaurant-web-app-d6ex.vercel.app",
 ];
 
 app.use(
